@@ -19,6 +19,7 @@ import {
   Bot
 } from 'lucide-react';
 import Logo from '../components/Logo';
+import AiChatWidget from '../components/AiChatWidget';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../hooks/useNotifications';
 import api from '../services/api';
@@ -302,7 +303,9 @@ export default function AppLayout() {
 
       {/* Mobile Bottom Navigation for quick access */}
       {!isCaretaker && (
-        <nav className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white py-2 lg:hidden">
+        <>
+          <AiChatWidget />
+          <nav className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white py-2 lg:hidden">
           {[
             { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
             { to: '/glucose', label: 'Glucose', icon: Droplets },
@@ -327,6 +330,7 @@ export default function AppLayout() {
             );
           })}
         </nav>
+        </>
       )}
     </div>
   );
