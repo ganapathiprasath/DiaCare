@@ -14,6 +14,7 @@ const caretakerRoutes = require('./routes/caretakerRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 function createApp() {
   const app = express();
@@ -47,6 +48,7 @@ function createApp() {
   app.use('/api/reports', reportRoutes);
   app.use('/api/appointments', appointmentRoutes);
   app.use('/api/notifications', notificationRoutes);
+  app.use('/api/ai', aiRoutes);
 
   app.use((req, res) => {
     res.status(404).json({ error: `Route not found: ${req.method} ${req.originalUrl}` });

@@ -14,7 +14,8 @@ import {
   Activity,
   CalendarClock,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  Bot
 } from 'lucide-react';
 import api from '../services/api';
 import StatusBadge from '../components/StatusBadge';
@@ -161,6 +162,13 @@ export default function Dashboard() {
           >
             <Utensils className="h-4 w-4" />
             View Diet Plan
+          </Link>
+          <Link
+            to="/ai-assistant"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-100"
+          >
+            <Bot className="h-4 w-4" />
+            Ask AI Assistant
           </Link>
         </div>
       </div>

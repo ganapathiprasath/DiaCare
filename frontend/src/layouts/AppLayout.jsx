@@ -15,7 +15,8 @@ import {
   Bell,
   Menu,
   X,
-  AlertTriangle
+  AlertTriangle,
+  Bot
 } from 'lucide-react';
 import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
@@ -37,6 +38,7 @@ export default function AppLayout() {
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/glucose', label: 'Blood Glucose', icon: Droplets },
     { to: '/diet', label: 'Daily Diet Plan', icon: Utensils },
+    { to: '/ai-assistant', label: 'AI Care Assistant', icon: Bot },
     { to: '/medicines', label: 'Medicine & Reminders', icon: Pill },
     { to: '/caretaker', label: 'Caretaker', icon: Users },
     { to: '/water', label: 'Water Tracker', icon: GlassWater },

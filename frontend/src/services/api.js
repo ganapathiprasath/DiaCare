@@ -4,7 +4,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000
+  timeout: 65000
 });
 
 // Keep JWT in memory + sessionStorage fallback only for active browser tab reload (never sensitive health data in localStorage)

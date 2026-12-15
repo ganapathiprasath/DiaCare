@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Utensils,
   RefreshCw,
@@ -6,7 +7,8 @@ import {
   Sparkles,
   ArrowLeftRight,
   Info,
-  Loader2
+  Loader2,
+  Bot
 } from 'lucide-react';
 import api from '../services/api';
 
@@ -133,15 +135,24 @@ export default function DietPlanner() {
             Rotating Indian &amp; South Indian meals filtered for your allergies, diet style, and recent meal history.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleGenerateNew}
-          disabled={generating}
-          className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-teal-700 disabled:opacity-60"
-        >
-          <RefreshCw className={`h-4 w-4 ${generating ? 'animate-spin' : ''}`} />
-          <span>{generating ? 'Rotating Plan...' : 'Generate New Daily Plan'}</span>
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/ai-assistant"
+            className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-semibold text-teal-800 shadow-xs hover:bg-teal-100"
+          >
+            <Bot className="h-4 w-4" />
+            <span>Ask AI Diet Assistant</span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleGenerateNew}
+            disabled={generating}
+            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-teal-700 disabled:opacity-60"
+          >
+            <RefreshCw className={`h-4 w-4 ${generating ? 'animate-spin' : ''}`} />
+            <span>{generating ? 'Rotating Plan...' : 'Generate New Daily Plan'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Safety Disclaimer */}

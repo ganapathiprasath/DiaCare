@@ -17,6 +17,7 @@ import Reports from './pages/Reports';
 import Appointments from './pages/Appointments';
 import Profile from './pages/Profile';
 import SettingsPage from './pages/SettingsPage';
+import AiAssistant from './pages/AiAssistant';
 
 function ProtectedRoute({ children, allowRoles }) {
   const { user, loading } = useAuth();
@@ -93,6 +94,14 @@ export default function App() {
               element={
                 <ProtectedRoute allowRoles={['patient']}>
                   <DietPlanner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-assistant"
+              element={
+                <ProtectedRoute allowRoles={['patient']}>
+                  <AiAssistant />
                 </ProtectedRoute>
               }
             />

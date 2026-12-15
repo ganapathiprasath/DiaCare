@@ -364,4 +364,36 @@ describe('DiaCare Full-Stack Backend API & MongoDB Integration', () => {
     });
     assert.equal(matching.length, 1);
   });
+
+  it('persists AI care assistant chat history, respects allergies, and blocks caretaker access', async () => {
+    const ctxRes = await request(app)
+      .get('/api/ai/context')
+      .set('Authorization', `Bearer ${patientToken}`);
+    assert.equal(ctxRes.status, 200);
+    assert.deepEqual(ctxRes.body.context.allergies, ['dairy', 'peanuts']);
+
+    const chatRes = await request(app)
+      .post('/api/ai/chat')
+      .set('Authorization', `Bearer ${patientToken}`)
+      .send({ message: 'Plan my breakfast diet today' });
+    assert.equal(chatRes.status, 201);
+    assert.ok(chatRes.body.assistantMessage.content.length > 20);
+    assert.equal(chatRes.body.assistantMessage.content.toLowerCase().includes('curd'), false);
+
+    const historyRes = await request(app)
+      .get('/api/ai/context')
+      .set('Authorization', `Bearer ${patientToken}`);
+    assert.equal(historyRes.body.messages.length, 2);
+
+    const forbiddenAi = await request(app)
+      .post('/api/ai/chat')
+      .set('Authorization', `Bearer ${caretakerToken}`)
+      .send({ message: 'Hello' });
+    assert.equal(forbiddenAi.status, 403);
+
+    const clearRes = await request(app)
+      .delete('/api/ai/history')
+      .set('Authorization', `Bearer ${patientToken}`);
+    assert.equal(clearRes.status, 200);
+  });
 });
